@@ -13,41 +13,36 @@ jobs:
     runs-on: windows-2022
 
     steps:
-      # Получение исходников
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Установка Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '16'
 
-      # Проверка окружения
-      - name: Check Node and npm
+      - name: Check environment
         run: |
           node --version
           npm --version
 
-      # Установка зависимостей
       - name: Install dependencies
         run: npm install
         env:
           CI: false
 
-      # Сборка приложения
-      - name: Build QNOK for Windows 7
-        run: npm run сборка:win7
+      - name: Show available scripts
+        run: npm run
+
+      - name: Build QNOK Windows 7
+        run: npm run build:win7
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Сохранение установщика
       - name: Upload Windows 7 installer
         uses: actions/upload-artifact@v4
         with:
           name: QNOK-Legacy-Windows7-x64
-          path: |
-            dist/*.exe
-            release/*.exe
+          path: release/win7/*.exe
           if-no-files-found: error
           retention-days: 14
