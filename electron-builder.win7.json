@@ -1,0 +1,37 @@
+{
+  "appId": "com.qnok.messenger.legacy",
+  "productName": "QNOK Legacy",
+  "electronVersion": "22.3.27",
+  "directories": {
+    "output": "release/win7"
+  },
+  "files": [
+    "dist/**/*",
+    "server/**/*",
+    "electron/**/*",
+    ".env.example",
+    "package.json",
+    "node_modules/**/*",
+    "!node_modules/.cache/**/*"
+  ],
+  "asar": true,
+  "npmRebuild": true,
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "QNOK-Legacy-${version}-Setup.${ext}",
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "QNOK Legacy"
+  }
+}

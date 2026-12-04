@@ -1,0 +1,33 @@
+{
+  "name": "qnok-messenger-legacy",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "QNOK Legacy — Windows 7 compatible Telegram MTProto desktop build",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "vite build",
+    "build:win7": "npm run build && electron-builder --win nsis --x64 --config electron-builder.win7.json"
+  },
+  "dependencies": {
+    "better-sqlite3": "8.7.0",
+    "cookie-parser": "1.4.7",
+    "dotenv": "16.6.1",
+    "express": "4.21.2",
+    "express-rate-limit": "6.11.2",
+    "helmet": "6.2.0",
+    "lucide-react": "0.468.0",
+    "lottie-web": "5.13.0",
+    "multer": "1.4.5-lts.2",
+    "pako": "2.1.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "teleproto": "npm:telegram@2.26.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3",
+    "vite": "4.5.14"
+  }
+}
