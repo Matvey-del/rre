@@ -1,0 +1,40 @@
+
+name: Build QNOK Legacy (Windows 7)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**'
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '16'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows 7
+        run: npm run сборка:win7
+
+      - name: Upload Windows 7 installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: QNOK-Legacy-Windows7-x64
+          path: |
+            dist/*.exe
+            release/*.exe
+          if-no-files-found: error
+          retention-days: 14
